@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: neural-net-scratch-api
+    runtime: python
+    rootDir: server
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: TRAIN_SECRET_HASH
+        sync: false          # you will paste this manually in Render dashboard
+      - key: CORS_ORIGINS
+        sync: false          # paste your Vercel URL here after frontend deploys
+    autoDeploy: true

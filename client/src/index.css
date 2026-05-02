@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+* {
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: #FAFAFA;
+  color: #202124;
+}
+
+/* Smooth scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #F1F3F4; }
+::-webkit-scrollbar-thumb { background: #DADCE0; border-radius: 3px; }
+
+/* Canvas cursor */
+.drawing-canvas { cursor: crosshair; }

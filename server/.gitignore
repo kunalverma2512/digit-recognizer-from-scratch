@@ -1,0 +1,26 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# ----------------------------------------------------------------------
+# EXPLICITLY ALLOWED FILES
+# We do NOT ignore .npz (weights) or .gz (MNIST data) so they are
+# committed to git, allowing the server to boot instantly on deployment.
+# ----------------------------------------------------------------------
+!models/weights.npz
+!data/mnist_cache/*.gz
