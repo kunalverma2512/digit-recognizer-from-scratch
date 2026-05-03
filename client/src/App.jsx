@@ -21,31 +21,17 @@ function Navbar() {
   })
 
   return (
-    <nav style={{
-      position: 'fixed',
-      top: 0,
-      left: 0,
-      right: 0,
-      height: 60,
-      background: '#FFFFFF',
-      borderBottom: '1px solid #E8EAED',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'space-between',
-      paddingLeft: 32,
-      paddingRight: 32,
-      zIndex: 100,
-    }}>
+    <nav className="fixed top-0 left-0 right-0 h-[60px] bg-white border-b border-[#E8EAED] flex items-center justify-between px-4 md:px-8 z-[100]">
       {/* Logo */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-        <div style={{ width: 16, height: 16, borderRadius: '50%', background: '#1A73E8', flexShrink: 0 }} />
-        <span style={{ fontSize: 15, fontWeight: 600, color: '#202124', fontFamily: 'Inter, sans-serif' }}>
+      <div className="flex items-center gap-2">
+        <div className="w-4 h-4 rounded-full bg-[#1A73E8] shrink-0" />
+        <span className="text-[15px] font-semibold text-[#202124] font-['Inter',sans-serif]">
           NeuralNet
         </span>
       </div>
 
       {/* Nav links */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 28 }}>
+      <div className="flex items-center gap-4 md:gap-7">
         <NavLink to="/" end style={getNavStyle}>Playground</NavLink>
         <NavLink to="/train" style={getNavStyle}>Train</NavLink>
         <NavLink to="/about" style={getNavStyle}>About</NavLink>

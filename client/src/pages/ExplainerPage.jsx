@@ -39,7 +39,7 @@ const TECH_PILLS = ['NumPy', 'FastAPI', 'React', 'Recharts', 'Framer Motion']
 
 export default function ExplainerPage() {
   return (
-    <div style={{ maxWidth: 800, margin: '0 auto', padding: '32px 32px 80px' }}>
+    <div className="max-w-[800px] mx-auto px-4 py-8 md:px-8 md:pb-20">
 
       {/* Section 1 — Hero */}
       <motion.div
@@ -47,12 +47,12 @@ export default function ExplainerPage() {
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true }}
-        style={{ marginBottom: 48 }}
+        className="mb-10 md:mb-12"
       >
-        <h1 style={{ fontSize: 28, fontWeight: 500, color: '#202124', margin: 0, marginBottom: 10 }}>
+        <h1 className="text-2xl md:text-[28px] font-medium text-[#202124] m-0 mb-2 md:mb-2.5">
           How This Works
         </h1>
-        <p style={{ fontSize: 16, color: '#5F6368', margin: 0, lineHeight: 1.6 }}>
+        <p className="text-[15px] md:text-base text-[#5F6368] m-0 leading-[1.6]">
           A neural network built with 300 lines of Python and zero ML frameworks.
         </p>
       </motion.div>
@@ -63,14 +63,14 @@ export default function ExplainerPage() {
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true }}
-        style={{ marginBottom: 48 }}
+        className="mb-10 md:mb-12"
       >
-        <h2 style={{ fontSize: 18, fontWeight: 500, color: '#202124', marginBottom: 20 }}>
+        <h2 className="text-[17px] md:text-[18px] font-medium text-[#202124] mb-4 md:mb-5">
           The Architecture
         </h2>
         <NetworkVisualizer />
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16, marginTop: 20 }}>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
           {LAYER_CARDS.map(card => (
             <div key={card.title} style={cardStyle}>
               <div style={{ fontSize: 22, marginBottom: 10 }}>{card.emoji}</div>

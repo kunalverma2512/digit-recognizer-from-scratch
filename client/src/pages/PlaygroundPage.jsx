@@ -23,24 +23,16 @@ export default function PlaygroundPage() {
   }, [])
 
   return (
-    <div style={{ maxWidth: 1100, margin: '0 auto', padding: '32px 32px 64px' }}>
+    <div className="max-w-[1100px] mx-auto px-4 py-8 md:px-8 md:pb-16">
       {/* Header */}
-      <div style={{ marginBottom: 32 }}>
-        <h1 style={{ fontSize: 28, fontWeight: 500, color: '#202124', margin: 0, marginBottom: 8 }}>
+      <div className="mb-6 md:mb-8">
+        <h1 className="text-2xl md:text-[28px] font-medium text-[#202124] m-0 mb-2">
           Digit Playground
         </h1>
-        <p style={{ fontSize: 16, color: '#5F6368', margin: 0, marginBottom: 14 }}>
+        <p className="text-[15px] md:text-base text-[#5F6368] m-0 mb-3 md:mb-4">
           Draw any digit 0–9 and watch the neural network predict it in real time.
         </p>
-        <span style={{
-          display: 'inline-block',
-          background: '#E8F0FE',
-          color: '#1A73E8',
-          fontSize: 12,
-          fontWeight: 500,
-          padding: '4px 14px',
-          borderRadius: 24,
-        }}>
+        <span className="inline-block bg-[#E8F0FE] text-[#1A73E8] text-xs font-medium px-3 py-1 md:px-[14px] rounded-full">
           Model: Trained on 60,000 MNIST images
         </span>
       </div>
@@ -69,14 +61,9 @@ export default function PlaygroundPage() {
       )}
 
       {/* Main content */}
-      <div style={{
-        display: 'grid',
-        gridTemplateColumns: 'auto 1fr',
-        gap: 24,
-        alignItems: 'start',
-      }}>
+      <div className="flex flex-col lg:grid lg:grid-cols-[auto_1fr] gap-6 items-start">
         {/* Left: canvas */}
-        <div style={cardStyle}>
+        <div style={cardStyle} className="w-full lg:w-auto flex flex-col items-center lg:items-start">
           <div style={{ fontSize: 15, fontWeight: 500, color: '#202124', marginBottom: 16 }}>
             Draw
           </div>
@@ -84,7 +71,7 @@ export default function PlaygroundPage() {
         </div>
 
         {/* Right: prediction */}
-        <div style={{ ...cardStyle, minHeight: 360 }}>
+        <div style={{ ...cardStyle, minHeight: 360 }} className="w-full">
           <div style={{ fontSize: 15, fontWeight: 500, color: '#202124', marginBottom: 16 }}>
             Prediction
           </div>

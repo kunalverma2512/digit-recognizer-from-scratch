@@ -108,27 +108,24 @@ function AdminModal({ onSuccess, onClose }) {
         style={{
           background: '#0F1117',
           border: '1px solid rgba(255,255,255,0.08)',
-          borderRadius: 20,
-          padding: '36px 32px',
-          width: '100%',
-          maxWidth: 520,
           boxShadow: '0 24px 80px rgba(0,0,0,0.6)',
           color: '#FFFFFF',
         }}
+        className="rounded-[20px] p-6 md:p-8 w-[calc(100vw-32px)] max-w-[520px]"
       >
         {/* Header */}
-        <div style={{ textAlign: 'center', marginBottom: 28 }}>
-          <div style={{ fontSize: 40, marginBottom: 12 }}>🔒</div>
-          <h2 style={{ fontSize: 22, fontWeight: 600, margin: 0, marginBottom: 6 }}>
+        <div className="text-center mb-6 md:mb-7">
+          <div className="text-[32px] md:text-[40px] mb-2 md:mb-3">🔒</div>
+          <h2 className="text-xl md:text-[22px] font-semibold m-0 mb-1.5">
             Admin Access Required
           </h2>
-          <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.45)', margin: 0 }}>
+          <p className="text-xs md:text-[13px] text-white/45 m-0">
             Training is restricted to authorised administrators only
           </p>
         </div>
 
         {/* PIN inputs */}
-        <div style={{ display: 'flex', gap: 8, justifyContent: 'center', marginBottom: 24 }}>
+        <div className="flex gap-1 md:gap-2 justify-center mb-6">
           {digits.map((d, i) => (
             <input
               key={i}
@@ -140,20 +137,12 @@ function AdminModal({ onSuccess, onClose }) {
               onChange={e => handleDigit(i, e.target.value)}
               onKeyDown={e => handleKeyDown(i, e)}
               onPaste={handlePaste}
+              className="w-[30px] h-[40px] md:w-[42px] md:h-[52px] rounded-lg text-lg md:text-[22px] font-semibold text-center outline-none font-['Inter',monospace] transition-colors text-white"
               style={{
-                width: 42, height: 52,
-                borderRadius: 10,
                 border: status === 'error'
                   ? '2px solid #EF4444'
                   : d ? '2px solid #6366F1' : '1px solid rgba(255,255,255,0.15)',
                 background: status === 'error' ? 'rgba(239,68,68,0.08)' : 'rgba(255,255,255,0.05)',
-                color: '#FFFFFF',
-                fontSize: 22,
-                fontWeight: 600,
-                textAlign: 'center',
-                outline: 'none',
-                fontFamily: 'Inter, monospace',
-                transition: 'border-color 200ms, background 200ms',
               }}
             />
           ))}
@@ -250,18 +239,18 @@ export default function TrainingPage() {
         )}
       </AnimatePresence>
 
-      <div style={{ maxWidth: 1100, margin: '0 auto', padding: '32px 32px 64px' }}>
+      <div className="max-w-[1100px] mx-auto px-4 py-8 md:px-8 md:pb-16">
         {/* Header */}
-        <div style={{ marginBottom: 32 }}>
-          <h1 style={{ fontSize: 28, fontWeight: 500, color: '#202124', margin: 0, marginBottom: 8 }}>
+        <div className="mb-6 md:mb-8">
+          <h1 className="text-2xl md:text-[28px] font-medium text-[#202124] m-0 mb-2">
             Train the Network
           </h1>
-          <p style={{ fontSize: 16, color: '#5F6368', margin: 0, marginBottom: 24 }}>
+          <p className="text-[15px] md:text-base text-[#5F6368] m-0 mb-4 md:mb-6">
             Watch the neural network learn in real time. Training runs on your local machine.
           </p>
 
           {/* CTA buttons */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div className="flex flex-wrap items-center gap-3">
             <button
               onClick={handleStartClick}
               disabled={isDone && !isTraining}

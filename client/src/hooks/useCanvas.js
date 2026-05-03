@@ -1,9 +1,19 @@
-import { useRef, useCallback, useState } from 'react'
+import { useRef, useCallback, useState, useEffect } from 'react'
 
 export function useCanvas() {
   const canvasRef = useRef(null)
   const isDrawing = useRef(false)
   const [hasDrawing, setHasDrawing] = useState(false)
+
+  // Initialize canvas with solid white background (prevents transparent black/dark mode issues)
+  useEffect(() => {
+    const canvas = canvasRef.current
+    if (canvas) {
+      const ctx = canvas.getContext('2d')
+      ctx.fillStyle = '#FFFFFF'
+      ctx.fillRect(0, 0, canvas.width, canvas.height)
+    }
+  }, [])
 
   const startDraw = useCallback((e) => {
     isDrawing.current = true
@@ -36,7 +46,9 @@ export function useCanvas() {
 
   const clearCanvas = useCallback(() => {
     const canvas = canvasRef.current
-    canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height)
+    const ctx = canvas.getContext('2d')
+    ctx.fillStyle = '#FFFFFF'
+    ctx.fillRect(0, 0, canvas.width, canvas.height)
     setHasDrawing(false)
   }, [])
 
